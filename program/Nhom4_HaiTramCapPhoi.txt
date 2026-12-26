@@ -1,0 +1,414 @@
+ Program
+   BeforeStart
+     req_A≔False
+     req_B≔False
+     ack_A≔ False 
+     ack_B≔ False 
+     n_A≔0
+     n_B≔0
+     total_count≔0
+     last_served≔2
+     slot≔0
+     fault≔ False 
+     done≔ False 
+   Robot Program
+     Set DO[0]=Off
+     Set DO[1]=Off
+     Set DO[2]=Off
+     MoveJ
+       WP_HOME
+     Wait: 0.2
+     Loop total_count < 8 and fault == False
+       slot≔total_count + 1
+       If req_A == True and req_B == True
+         If last_served == 1
+           Call SP_PICK_PLACE_B
+           n_B≔n_B + 1
+           total_count≔total_count + 1
+           last_served≔2
+           ack_B≔ True 
+           timer_1: Reset
+           timer_1: Start
+           Loop req_B == True and timer_1 < 3
+             Wait: 0.01
+           timer_1: Stop
+           If req_B == True
+             fault≔ True 
+             Set DO[1]=On
+             Halt
+           Else
+             ack_B≔ False 
+         Else
+           Call SP_PICK_PLACE_A
+           n_A≔n_A + 1
+           total_count≔total_count + 1
+           last_served≔1
+           ack_A≔ True 
+           timer_1: Reset
+           timer_1: Start
+           Loop req_A == True and timer_1 < 3
+             Wait: 0.01
+           timer_1: Stop
+           If req_A == True
+             fault≔ True 
+             Set DO[1]=On
+             Halt
+           Else
+             ack_A≔ False 
+       ElseIf req_A == True
+         Call SP_PICK_PLACE_A
+         n_A≔n_A + 1
+         total_count≔total_count + 1
+         last_served≔1
+         ack_A≔ True 
+         timer_1: Reset
+         timer_1: Start
+         Loop req_A == True and timer_1 < 3
+           Wait: 0.01
+         timer_1: Stop
+         If req_A == True
+           fault≔ True 
+           Set DO[1]=On
+           Halt
+         Else
+           ack_A≔ False 
+       ElseIf req_B == True
+         Call SP_PICK_PLACE_B
+         n_B≔n_B + 1
+         total_count≔total_count + 1
+         last_served≔2
+         ack_B≔ True 
+         timer_1: Reset
+         timer_1: Start
+         Loop req_B == True and timer_1 < 3
+           Wait: 0.01
+         timer_1: Stop
+         If req_B == True
+           fault≔ True 
+           Set DO[1]=On
+           Halt
+         Else
+           ack_B≔ False 
+       Else
+         Wait: 0.05
+     If total_count == 8 and n_A == 4 and n_B == 4
+       MoveJ
+         WP_HOME
+       done≔ True 
+       Set DO[2]=On
+     Else
+       fault≔ True 
+       Set DO[1]=On
+     Halt
+     'slot≔8'
+     'Call SP_PICK_A'
+     'Call SP_PLACE'
+     'MoveJ'
+     'Halt'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+     'MoveJ'
+   Thread_1
+     If n_A < 4
+       req_A≔ True 
+       Wait ack_A == True
+       req_A≔ False 
+       Wait ack_A == False
+       Wait: 0.1
+     Else
+       req_A≔ False 
+       Wait: 0.1
+   Thread_2
+     If n_B < 4
+       req_B≔ True 
+       Wait ack_B == True
+       req_B≔ False 
+       Wait ack_B == False
+       Wait: 0.1
+     Else
+       req_B≔ False 
+       Wait: 0.1
+   SP_PICK_PLACE_A
+     MoveJ
+       WP_A_UP
+     MoveL
+       WP_A_PICK
+     Set DO[0]=On
+     'Wait: 3.0'
+     Wait: 0.3
+     MoveL
+       WP_A_UP
+     MoveJ
+       WP_TRAY_SAFE
+     Switch slot
+       Case 1
+         MoveJ
+           WP_T1_UP
+         MoveL
+           WP_T1
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T1_UP
+       Case 2
+         MoveJ
+           WP_T2_UP
+         MoveL
+           WP_T2
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T2_UP
+       Case 3
+         MoveJ
+           WP_T3_UP
+         MoveL
+           WP_T3
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T3_UP
+       Case 4
+         MoveJ
+           WP_T4_UP
+         MoveL
+           WP_T4
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T4_UP
+       Case 5
+         MoveJ
+           WP_T5_UP
+         MoveL
+           WP_T5
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T5_UP
+       Case 6
+         MoveJ
+           WP_T6_UP
+         MoveL
+           WP_T6
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T6_UP
+       Case 7
+         MoveJ
+           WP_T7_UP
+         MoveL
+           WP_T7
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T7_UP
+       Case 8
+         MoveJ
+           WP_T8_UP
+         MoveL
+           WP_T8
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T8_UP
+       Default Case
+         Set DO[1]=On
+         Halt
+   SP_PICK_PLACE_B
+     MoveJ
+       WP_B_UP
+     MoveL
+       WP_B_PICK
+     Set DO[0]=On
+     Wait: 0.3
+     MoveL
+       WP_B_UP
+     MoveJ
+       WP_TRAY_SAFE
+     Switch slot
+       Case 1
+         MoveJ
+           WP_T1_UP
+         MoveL
+           WP_T1
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T1_UP
+       Case 2
+         MoveJ
+           WP_T2_UP
+         MoveL
+           WP_T2
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T2_UP
+       Case 3
+         MoveJ
+           WP_T3_UP
+         MoveL
+           WP_T3
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T3_UP
+       Case 4
+         MoveJ
+           WP_T4_UP
+         MoveL
+           WP_T4
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T4_UP
+       Case 5
+         MoveJ
+           WP_T5_UP
+         MoveL
+           WP_T5
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T5_UP
+       Case 6
+         MoveJ
+           WP_T6_UP
+         MoveL
+           WP_T6
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T6_UP
+       Case 7
+         MoveJ
+           WP_T7_UP
+         MoveL
+           WP_T7
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T7_UP
+       Case 8
+         MoveJ
+           WP_T8_UP
+         MoveL
+           WP_T8
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T8_UP
+       Default Case
+         Set DO[1]=On
+         Halt
+   SP_PLACE_T1
+     MoveJ
+       WP_TRAY_SAFE
+     MoveJ
+       WP_T1_UP
+     MoveL
+       WP_T1
+     Set DO[0]=Off
+     Wait: 0.3
+     MoveL
+       WP_T1_UP
+   SP_PLACE
+     MoveJ
+       WP_TRAY_SAFE
+     Switch slot
+       Case 1
+         MoveJ
+           WP_T1_UP
+         MoveL
+           WP_T1
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T1_UP
+       Case 2
+         MoveJ
+           WP_T2_UP
+         MoveL
+           WP_T2
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T2_UP
+       Case 3
+         MoveJ
+           WP_T3_UP
+         MoveL
+           WP_T3
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T3_UP
+       Case 4
+         MoveJ
+           WP_T4_UP
+         MoveL
+           WP_T4
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T4_UP
+       Case 5
+         MoveJ
+           WP_T5_UP
+         MoveL
+           WP_T5
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T5_UP
+       Case 6
+         MoveJ
+           WP_T6_UP
+         MoveL
+           WP_T6
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T6_UP
+       Case 7
+         MoveJ
+           WP_T7_UP
+         MoveL
+           WP_T7
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T7_UP
+       Case 8
+         MoveJ
+           WP_T8_UP
+         MoveL
+           WP_T8
+         Set DO[0]=Off
+         Wait: 0.3
+         MoveL
+           WP_T8_UP
+       Default Case
+         Set DO[1]=On
+         Halt

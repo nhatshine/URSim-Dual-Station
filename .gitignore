@@ -1,0 +1,7 @@
+config_wifi.h
+.env
+.venv/
+__pycache__/
+*.log
+color_roi.json
+runs/

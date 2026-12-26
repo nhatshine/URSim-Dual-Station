@@ -1,0 +1,9 @@
+* text=auto
+*.urp binary
+*.variables binary
+*.installation binary
+*.mod -text
+*.cfg -text
+*.slx binary
+*.rsstn binary
+*.pt binary
